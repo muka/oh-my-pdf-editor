@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+
+# uv
+uv.lock
+
+# Node
+node_modules/
+.pnpm-store/
+
+# SvelteKit
+.svelte-kit/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Uploads
+uploads/
+tmp/
+
+# Test
+.coverage
+htmlcov/
+.pytest_cache/
+coverage/

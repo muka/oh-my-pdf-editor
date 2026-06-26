@@ -1,0 +1,40 @@
+version: "3"
+
+tasks:
+  dev:backend:
+    desc: Start the FastAPI backend dev server
+    dir: backend
+    cmd: uv run uvicorn pdf_editor.main:app --host 0.0.0.0 --port 8000 --reload
+
+  dev:frontend:
+    desc: Start the SvelteKit frontend dev server
+    dir: frontend
+    cmd: pnpm dev --host 0.0.0.0
+
+  dev:
+    desc: Start both backend and frontend dev servers
+    deps:
+      - dev:backend
+      - dev:frontend
+
+  install:
+    desc: Install all dependencies
+    cmds:
+      - cd backend && uv sync
+      - cd frontend && pnpm install
+
+  check:
+    desc: Run type checks
+    cmds:
+      - cd frontend && pnpm check
+
+  test:backend:
+    desc: Run backend tests
+    dir: backend
+    cmd: uv run pytest
+
+  clean:
+    desc: Remove build artifacts and caches
+    cmds:
+      - rm -rf backend/.venv backend/src/pdf_editor.egg-info
+      - rm -rf frontend/node_modules frontend/.svelte-kit frontend/build
